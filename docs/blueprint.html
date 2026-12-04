@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbos Studio Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a build proposal a client signs off on, shown in the style we're proposing
+   IDEA an edit bay at night: dark grade-room ground, frosted glass panels lit by tally red and teal monitor glow
+   PICTURE the two products drawn as working mock-ups: public portfolio and the command center
+   COLOUR fixed night palette: ground #08090d, glass white at low alpha, tally red #ff4433, monitor teal #1fc8b4
+   TYPE Syne 800 display + Inter text
+   LAYOUT title and verdict across the top, both mock-ups beneath side by side; stacked on phone */
+:root{color-scheme:dark;--bg:#08090d;--ink:#eef0f5;--mute:#9aa0ad;--red:#ff4433;--teal:#1fc8b4;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.13);--hi:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 8% 4%,rgba(255,68,51,.28),transparent 70%),radial-gradient(45vw 45vw at 95% 30%,rgba(31,200,180,.2),transparent 70%),radial-gradient(50vw 40vw at 40% 110%,rgba(255,68,51,.12),transparent 70%)}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:#d5d8e0;margin-top:16px}
+.small{font-size:13px;color:var(--mute)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:18px;box-shadow:inset 0 1px 0 var(--hi)}
+.blur{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.fact{padding:14px 16px}
+.fact b{display:block;font:800 26px/1.1 Syne,sans-serif;white-space:nowrap}
+.fact span{font-size:13px;color:var(--mute)}
+.mocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.frame{overflow:hidden;padding:0}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a3d46}
+.bar i:first-child{background:var(--red)}
+.bar em{margin-left:10px;font-style:normal}
+.cap{padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--edge)}
+/* public site mock */
+.site{position:relative;height:380px;overflow:hidden;background:#0d0f14}
+.reel{position:absolute;inset:0;background:linear-gradient(120deg,#2a0f0c,#0e2a28 45%,#120d1c 70%,#2a120c);background-size:300% 300%;animation:pan 14s ease-in-out infinite alternate}
+.reel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+@keyframes pan{to{background-position:100% 100%}}
+.pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:14px;padding:8px 16px;border-radius:99px;font-size:12px;white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+.pill b{font-family:Syne;font-weight:800}
+.hero{position:absolute;left:22px;bottom:118px;right:22px}
+.hero h3{font-size:clamp(22px,3vw,32px);font-weight:800}
+.hero .play{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;padding:7px 14px;border-radius:99px;background:var(--red);color:#fff;font-weight:600}
+.tiles{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{height:88px;border-radius:12px;border:1px solid var(--edge);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;line-height:1.25;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02))}
+.tile:nth-child(1){background:linear-gradient(160deg,rgba(255,68,51,.35),rgba(255,255,255,.03))}
+.tile:nth-child(3){background:linear-gradient(160deg,rgba(31,200,180,.3),rgba(255,255,255,.03))}
+.tile small{color:var(--mute);font-size:10px}
+/* command center mock */
+.cc{display:grid;grid-template-columns:120px minmax(0,1fr);height:380px;background:#0c0e13;font-size:12px}
+.side{border-right:1px solid var(--edge);padding:12px 8px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.03)}
+.side b{font:800 14px Syne;padding:0 8px 10px}
+.side span{padding:6px 8px;border-radius:8px;color:var(--mute)}
+.side span.on{background:rgba(255,255,255,.09);color:var(--ink)}
+.main{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpi{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.kpi b{display:block;font:800 18px Syne}
+.kpi span{color:var(--mute);font-size:10.5px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.col{border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--edge);padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.col>span{color:var(--mute);font-size:10.5px}
+.card{padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid var(--edge);font-size:11px;line-height:1.3}
+.card small{display:block;color:var(--mute);font-size:10px}
+.card.sig{border-color:rgba(255,68,51,.6)}
+.card.ok{border-color:rgba(31,200,180,.6)}
+.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:rgba(8,9,13,.78);border-bottom:1px solid var(--edge)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--edge)}
+.toc a:hover,.toc a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pad{padding:20px 22px}
+ul{margin:0;padding-left:18px}
+li{margin:5px 0}
+li b{color:#fff}
+.phase{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ph{position:relative;padding:18px 22px 18px 26px;overflow:hidden}
+.ph::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.ph .wk{font-size:13px;color:var(--mute);white-space:nowrap}
+.ph header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.track{height:10px;border-radius:99px;background:rgba(255,255,255,.06);margin-top:10px;position:relative}
+.track i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--c)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--edge);color:var(--mute);white-space:nowrap}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:5px;border:1.5px solid var(--teal)}
+.warn{border-color:rgba(255,68,51,.45)}
+.warn h3{color:#ff8a7d}
+footer{color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){.reel{animation:none}}
+@media(max-width:900px){.top,.mocks,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cc{grid-template-columns:minmax(0,1fr)}.side{display:none}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(n+3){display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(n+3){display:none}.hero{bottom:118px}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>One site for the work, one cockpit for the business</h1>
+<p class="lede">A cinematic portfolio the public sees, and a private command center where he runs clients, contracts, e-signatures, email and every word on the site. No developer needed after launch.</p>
+</div>
+<div class="facts">
+<div class="fact glass"><b>3 phases</b><span>portfolio first, business tools next</span></div>
+<div class="fact glass"><b>~10 wks</b><span>to full command center</span></div>
+<div class="fact glass"><b>~$60/mo</b><span>running costs at launch, about</span></div>
+</div>
+</div>
+
+<div class="mocks">
+<figure class="glass frame" style="margin:0">
+<div class="bar"><i></i><i></i><i></i><em>studio-name.com</em></div>
+<div class="site">
+<div class="reel"></div>
+<nav class="pill blur"><b>STUDIO</b><span>Work</span><span>Services</span><span>About</span><span>Book</span></nav>
+<div class="hero"><h3>Stories, shot like cinema.</h3><span class="play">▶ Play showreel</span></div>
+<div class="tiles">
+<div class="tile">Harbor Lights<small>Brand film · 2026</small></div>
+<div class="tile">Maya &amp; Theo<small>Wedding · 2026</small></div>
+<div class="tile">Run Club<small>Commercial · 2025</small></div>
+<div class="tile">Stills<small>Photo set · 2025</small></div>
+</div>
+</div>
+<figcaption class="cap">Public site: full-screen muted reel, glass nav pill, hover-to-preview project cards.</figcaption>
+</figure>
+
+<figure class="glass frame" style="margin:0">
+<div class="bar"><i></i><i></i><i></i><em>studio-name.com/studio</em></div>
+<div class="cc">
+<aside class="side"><b>Command</b><span class="on">Pipeline</span><span>Clients</span><span>Contracts</span><span>Invoices</span><span>Calendar</span><span>Inbox</span><span>Portfolio</span><span>Site editor</span><span>Settings</span></aside>
+<div class="main">
+<div class="kpis">
+<div class="kpi"><b>7</b><span>new inquiries</span></div>
+<div class="kpi"><b>3</b><span>awaiting signature</span></div>
+<div class="kpi"><b>$18.4k</b><span>booked this month</span></div>
+<div class="kpi"><b>5</b><span>shoots in 14 days</span></div>
+</div>
+<div class="board">
+<div class="col"><span>Inquiry</span><div class="card">Lena Ortiz<small>Wedding · Jun 12</small></div><div class="card">Kettle Coffee<small>Promo · TBD</small></div></div>
+<div class="col"><span>Contract sent</span><div class="card sig">Run Club<small>Viewed 2h ago</small></div><div class="card sig">D. Park<small>Sent Mon</small></div></div>
+<div class="col"><span>Booked</span><div class="card ok">Maya &amp; Theo<small>Deposit paid</small></div></div>
+<div class="col"><span>In edit</span><div class="card">Harbor Lights<small>Cut 2 · due Fri</small></div></div>
+</div>
+</div>
+</div>
+<figcaption class="cap">Command center: pipeline board, signature status, money and shoot dates at a glance.</figcaption>
+</figure>
+</div>
+<p class="small" style="margin-top:12px">Names, figures and projects in the mock-ups are sample content.</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+<a href="#map">Site map</a><a href="#cc">Command center</a><a href="#design">Look &amp; motion</a><a href="#stack">Tech stack</a><a href="#cost">Costs</a><a href="#phases">Phases</a><a href="#need">What we need</a><a href="#push">Pushback</a>
+</nav>
+
+<section class="band" id="map">
+<div class="wrap">
+<h2>The public site is six pages, video does the talking</h2>
+<div class="grid3">
+<div class="glass pad"><h3>Home</h3><ul><li>Full-bleed muted showreel loop, sound on click</li><li>Featured projects, 4 to 6</li><li>Client logos, real testimonials only</li><li>One call to action: Book a call</li></ul></div>
+<div class="glass pad"><h3>Work</h3><ul><li>Filterable grid: wedding, brand, commercial, music video, events</li><li>Hover plays a 3-second preview</li><li>Mix of videos and image sets</li></ul></div>
+<div class="glass pad"><h3>Project page</h3><ul><li>Hero film in a proper player</li><li>Story, client, role, gear, credits</li><li>Stills gallery as reference frames</li><li>Next project link</li></ul></div>
+<div class="glass pad"><h3>Services &amp; packages</h3><ul><li>Packages with "starting at" prices</li><li>What's included, turnaround, add-ons</li><li>FAQ</li></ul></div>
+<div class="glass pad"><h3>About</h3><ul><li>Bio, headshot, behind-the-scenes</li><li>Gear list, travel area</li></ul></div>
+<div class="glass pad"><h3>Book / Contact</h3><ul><li>Smart inquiry form: type, date, location, budget</li><li>Lands straight in the pipeline as a new lead</li><li>Auto-reply email with packages PDF</li><li>Optional call booking from his calendar</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="cc">
+<div class="wrap">
+<h2>The command center runs the whole job, inquiry to final delivery</h2>
+<div class="grid2">
+<div class="glass pad"><h3>Clients &amp; pipeline</h3><ul><li>Kanban: Inquiry → Proposal → Contract sent → Booked → Shoot → In edit → Delivered → Paid</li><li>Client profile: contacts, events, files, notes, every email and document</li><li>Tasks and reminders per job</li></ul></div>
+<div class="glass pad"><h3>Contracts &amp; e-signature</h3><ul><li>Templates with merge fields: client name, date, package, price, deposit</li><li>One click: generate PDF, email it, client signs on phone</li><li>Status: sent, viewed, signed, with legal audit trail</li><li>Signed copy filed to the client automatically</li></ul></div>
+<div class="glass pad"><h3>Proposals, invoices, payments</h3><ul><li>Proposal with package picker</li><li>Deposit and balance invoices, card or ACH</li><li>Automatic payment reminders</li></ul></div>
+<div class="glass pad"><h3>Email</h3><ul><li>Sent from his own domain, not Gmail</li><li>Templates: inquiry reply, contract, reminder, delivery, review request</li><li>Logged on the client timeline</li></ul></div>
+<div class="glass pad"><h3>Site editor (no developer)</h3><ul><li>Upload a video, it encodes and appears in Work</li><li>Edit every headline, text block, package and price</li><li>Reorder, feature and hide projects by drag</li><li>Draft, preview, publish</li></ul></div>
+<div class="glass pad"><h3>Client portal</h3><ul><li>Client logs in with an email link, no password</li><li>Sees contract, invoices, schedule</li><li>Reviews cuts and leaves timestamped notes</li><li>Downloads final files</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="design">
+<div class="wrap grid2">
+<div>
+<h2>Dark grade-room look, glass that stays fast</h2>
+<p>Deep near-black ground so footage pops. Frosted glass panels for nav, cards and the dashboard, lit by soft colour glows pulled from his own work. Big confident type, lots of air.</p>
+<p>Motion: smooth scroll, titles that rise in on reveal, cards that tilt and preview on hover, page transitions that cut like an edit. All of it switches off for people who turn motion down.</p>
+</div>
+<div class="glass pad warn">
+<h3>The catch with glass over video</h3>
+<p>Blur on top of playing video is the fastest way to make a phone stutter. Rule: blur only on small fixed elements (nav, one panel), cards get tinted glass without live blur, and video loops are short, compressed and pause when off screen.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="stack">
+<div class="wrap">
+<h2>Proven parts, wired together, nothing exotic</h2>
+<div class="scroll glass" style="padding:6px 10px">
+<table class="stack">
+<thead><tr><th>Job</th><th>Pick</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Website + admin app</td><td>Next.js on Vercel</td><td>Fast pages, great for SEO, one codebase for public site and command center</td></tr>
+<tr><td>Database, logins, files</td><td>Supabase</td><td>Postgres with row-level security, email magic-link logins, storage for stills and PDFs</td></tr>
+<tr><td>Video hosting</td><td>Mux <span class="tag">alt: Bunny Stream</span></td><td>Upload once, adaptive streaming everywhere, free encoding, 100k free delivery minutes a month</td></tr>
+<tr><td>E-signature</td><td>DocuSeal API <span class="tag">alt: Documenso</span></td><td>Embedded signing with audit trail; open source, can self-host later</td></tr>
+<tr><td>Email</td><td>Resend + React Email</td><td>Branded emails from his domain with delivery tracking</td></tr>
+<tr><td>Payments</td><td>Stripe</td><td>Deposits, invoices, card and ACH, no PCI headache</td></tr>
+<tr><td>Animation</td><td>Framer Motion + Lenis</td><td>Smooth scroll and reveal effects without jank</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="cost">
+<div class="wrap grid2">
+<div>
+<h2>About $60 a month to run, versus $40 to $80 for a CRM alone</h2>
+<p>HoneyBook, Dubsado and Studio Ninja already do contracts and invoices for photographers and videographers, but they give him no cinematic portfolio and he rents his own data. Ours does both in one place.</p>
+<p class="small">Prices are about, from vendor pages and 2026 comparisons. Check before quoting the client.</p>
+</div>
+<div class="scroll glass" style="padding:6px 10px">
+<table>
+<thead><tr><th>Service</th><th style="text-align:right">Monthly, about</th></tr></thead>
+<tbody>
+<tr><td>Vercel Pro</td><td class="n">$20</td></tr>
+<tr><td>Supabase Pro</td><td class="n">$25</td></tr>
+<tr><td>Mux (low traffic)</td><td class="n">$0–15</td></tr>
+<tr><td>Resend (under 3k emails)</td><td class="n">$0</td></tr>
+<tr><td>DocuSeal (cloud) or self-host</td><td class="n">varies</td></tr>
+<tr><td>Stripe</td><td class="n">per payment fee</td></tr>
+<tr><td>Domain</td><td class="n">~$1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="phases">
+<div class="wrap">
+<h2>Launch the portfolio fast, then bolt on the business</h2>
+<div class="phase">
+<div class="ph glass" style="--c:var(--teal)"><header><h3>Phase 1 · Portfolio + site editor</h3><span class="wk">weeks 1–4</span></header><p>All public pages, video pipeline, admin login, edit-it-yourself content, inquiry form that creates leads, launch on his domain.</p><div class="track"><i style="left:0;width:40%"></i></div></div>
+<div class="ph glass" style="--c:var(--red)"><header><h3>Phase 2 · Clients, contracts, email</h3><span class="wk">weeks 5–8</span></header><p>Pipeline board, client profiles, contract templates, generate and send for e-signature, branded email templates and logging.</p><div class="track"><i style="left:40%;width:40%"></i></div></div>
+<div class="ph glass" style="--c:#f2f2f2"><header><h3>Phase 3 · Money + client portal</h3><span class="wk">weeks 9–10+</span></header><p>Proposals, Stripe invoices and reminders, client portal with cut review and final downloads, calendar sync.</p><div class="track"><i style="left:80%;width:20%"></i></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="need">
+<div class="wrap grid2">
+<div class="glass pad">
+<h3>Brand &amp; content</h3>
+<ul class="check">
+<li>Studio name, logo files, any brand colours or fonts</li>
+<li>Domain he owns, or the one he wants</li>
+<li>Showreel master file, highest quality</li>
+<li>Project list: title, client, category, year, his role, credits, story</li>
+<li>Original video files and stills per project</li>
+<li>Bio, headshot, behind-the-scenes shots, gear list</li>
+<li>Real testimonials and client logos he has permission to show</li>
+<li>Social links</li>
+</ul>
+</div>
+<div class="glass pad">
+<h3>Business &amp; legal</h3>
+<ul class="check">
+<li>Legal business name, address, state (sets contract governing law)</li>
+<li>Services, packages, prices, add-ons, turnaround times</li>
+<li>Deposit %, payment terms, cancellation and reschedule policy</li>
+<li>Current contract templates, ideally lawyer-reviewed</li>
+<li>Usage rights and licensing terms for footage</li>
+<li>Business email address to send from</li>
+<li>Stripe account (or OK to create one)</li>
+<li>Tools he uses now and client list to import</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="push">
+<div class="wrap">
+<h2>Three things to settle before we write code</h2>
+<div class="grid3">
+<div class="glass pad warn"><h3>"Registration" needs a definition</h3><p>Public sign-up on a portfolio invites spam and buys nothing. Recommendation: admin login for him (plus an editor seat if he has staff) and magic-link client portal accounts that he creates when a job books.</p></div>
+<div class="glass pad warn"><h3>Don't home-brew signatures</h3><p>A signature drawn on a canvas isn't enough. ESIGN and UETA want consent, identity and an audit trail. That's why signing goes through DocuSeal or Documenso. Contract wording needs a lawyer, not us.</p></div>
+<div class="glass pad warn"><h3>Never host video ourselves</h3><p>Raw 4K files from our own server will be slow and expensive. Video goes through Mux or Bunny Stream; we keep only the metadata and thumbnails.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Blueprint prepared December 4, 2026. Sources: vendor comparisons from <a href="https://www.pkgpulse.com/guides/mux-vs-cloudflare-stream-vs-bunny-stream-video-cdn-2026" style="color:var(--teal)">PkgPulse</a>, <a href="https://www.gumlet.com/learn/video-api-platforms-for-developers/" style="color:var(--teal)">Gumlet</a>, <a href="https://verdocs.com/blog/docuseal-vs-documenso" style="color:var(--teal)">Verdocs</a>, <a href="https://agiled.app/blog/best-crm-for-photographers" style="color:var(--teal)">Agiled</a>.</div></footer>
+
+</body>
+</html>
