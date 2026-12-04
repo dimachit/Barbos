@@ -120,7 +120,7 @@ footer{color:var(--mute);font-size:13px}
 <div class="facts">
 <div class="fact glass"><b>3 phases</b><span>portfolio first, business tools next</span></div>
 <div class="fact glass"><b>~10 wks</b><span>to full command center</span></div>
-<div class="fact glass"><b>~$60/mo</b><span>running costs at launch, about</span></div>
+<div class="fact glass"><b>$0 SaaS</b><span>self-hosted, only the domain is bought</span></div>
 </div>
 </div>
 
@@ -220,12 +220,14 @@ footer{color:var(--mute);font-size:13px}
 <table class="stack">
 <thead><tr><th>Job</th><th>Pick</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>Website + admin app</td><td>Next.js on Vercel</td><td>Fast pages, great for SEO, one codebase for public site and command center</td></tr>
-<tr><td>Database, logins, files</td><td>Supabase</td><td>Postgres with row-level security, email magic-link logins, storage for stills and PDFs</td></tr>
-<tr><td>Video hosting</td><td>Mux <span class="tag">alt: Bunny Stream</span></td><td>Upload once, adaptive streaming everywhere, free encoding, 100k free delivery minutes a month</td></tr>
-<tr><td>E-signature</td><td>DocuSeal API <span class="tag">alt: Documenso</span></td><td>Embedded signing with audit trail; open source, can self-host later</td></tr>
-<tr><td>Email</td><td>Resend + React Email</td><td>Branded emails from his domain with delivery tracking</td></tr>
-<tr><td>Payments</td><td>Stripe</td><td>Deposits, invoices, card and ACH, no PCI headache</td></tr>
+<tr><td>Server management</td><td>Docker + Coolify</td><td>One dashboard to deploy, restart and update every service below, with free auto-HTTPS</td></tr>
+<tr><td>Website + admin app</td><td>Next.js + Payload CMS</td><td>Payload runs inside the site and gives him the editor, logins, roles and media library out of the box</td></tr>
+<tr><td>Database</td><td>PostgreSQL</td><td>Clients, jobs, contracts, invoices, site content, all in one database we own</td></tr>
+<tr><td>Video</td><td>FFmpeg worker → HLS, played with Vidstack</td><td>Upload a master, the server cuts it into 1080p/720p/480p streams and a poster frame automatically</td></tr>
+<tr><td>E-signature</td><td>DocuSeal, self-hosted</td><td>Open source (AGPL), embedded signing with audit trail, free on our box</td></tr>
+<tr><td>Email</td><td>SMTP from his domain mailbox</td><td>Sending from a home or fresh server IP lands contracts in spam; relay through a real mailbox instead</td></tr>
+<tr><td>Payments</td><td>Stripe <span class="tag">optional</span></td><td>Can't be self-hosted by anyone; no monthly fee, only a cut per payment. Or skip and track paid/unpaid by hand</td></tr>
+<tr><td>Backups + uptime</td><td>Restic + Uptime Kuma</td><td>Nightly encrypted offsite backup of database, signed contracts and videos; alert when the site goes down</td></tr>
 <tr><td>Animation</td><td>Framer Motion + Lenis</td><td>Smooth scroll and reveal effects without jank</td></tr>
 </tbody>
 </table>
@@ -236,21 +238,21 @@ footer{color:var(--mute);font-size:13px}
 <section class="band" id="cost">
 <div class="wrap grid2">
 <div>
-<h2>About $60 a month to run, versus $40 to $80 for a CRM alone</h2>
-<p>HoneyBook, Dubsado and Studio Ninja already do contracts and invoices for photographers and videographers, but they give him no cinematic portfolio and he rents his own data. Ours does both in one place.</p>
-<p class="small">Prices are about, from vendor pages and 2026 comparisons. Check before quoting the client.</p>
+<h2>No subscriptions: the cost moves to the server and to us</h2>
+<p>HoneyBook, Dubsado and Studio Ninja charge $40 to $80 a month and he rents his own data. Self-hosted, he pays for the domain and the machine it runs on, and owns everything.</p>
+<p>The trade: we own updates, security patches, backups and the 2 a.m. outage. That's a maintenance line in his contract, not a favour.</p>
+<p class="small">Figures are about. Check before quoting the client.</p>
 </div>
 <div class="scroll glass" style="padding:6px 10px">
 <table>
 <thead><tr><th>Service</th><th style="text-align:right">Monthly, about</th></tr></thead>
 <tbody>
-<tr><td>Vercel Pro</td><td class="n">$20</td></tr>
-<tr><td>Supabase Pro</td><td class="n">$25</td></tr>
-<tr><td>Mux (low traffic)</td><td class="n">$0–15</td></tr>
-<tr><td>Resend (under 3k emails)</td><td class="n">$0</td></tr>
-<tr><td>DocuSeal (cloud) or self-host</td><td class="n">varies</td></tr>
-<tr><td>Stripe</td><td class="n">per payment fee</td></tr>
 <tr><td>Domain</td><td class="n">~$1</td></tr>
+<tr><td>All software listed</td><td class="n">$0</td></tr>
+<tr><td>Server: rented VPS, or his own box</td><td class="n">VPS ~$10–40 · own box $0 + power</td></tr>
+<tr><td>Offsite backup storage</td><td class="n">~$1–6</td></tr>
+<tr><td>Domain mailbox for sending</td><td class="n">~$0–3</td></tr>
+<tr><td>Stripe, if used</td><td class="n">per payment fee</td></tr>
 </tbody>
 </table>
 </div>
@@ -261,8 +263,8 @@ footer{color:var(--mute);font-size:13px}
 <div class="wrap">
 <h2>Launch the portfolio fast, then bolt on the business</h2>
 <div class="phase">
-<div class="ph glass" style="--c:var(--teal)"><header><h3>Phase 1 · Portfolio + site editor</h3><span class="wk">weeks 1–4</span></header><p>All public pages, video pipeline, admin login, edit-it-yourself content, inquiry form that creates leads, launch on his domain.</p><div class="track"><i style="left:0;width:40%"></i></div></div>
-<div class="ph glass" style="--c:var(--red)"><header><h3>Phase 2 · Clients, contracts, email</h3><span class="wk">weeks 5–8</span></header><p>Pipeline board, client profiles, contract templates, generate and send for e-signature, branded email templates and logging.</p><div class="track"><i style="left:40%;width:40%"></i></div></div>
+<div class="ph glass" style="--c:var(--teal)"><header><h3>Phase 1 · Portfolio + site editor</h3><span class="wk">weeks 1–4</span></header><p>Server setup and backups, all public pages, self-hosted video pipeline, admin login, edit-it-yourself content, inquiry form that creates leads, launch on his domain.</p><div class="track"><i style="left:0;width:40%"></i></div></div>
+<div class="ph glass" style="--c:var(--red)"><header><h3>Phase 2 · Clients, contracts, email</h3><span class="wk">weeks 5–8</span></header><p>Pipeline board, client profiles, contract templates, self-hosted DocuSeal signing, branded email templates and logging.</p><div class="track"><i style="left:40%;width:40%"></i></div></div>
 <div class="ph glass" style="--c:#f2f2f2"><header><h3>Phase 3 · Money + client portal</h3><span class="wk">weeks 9–10+</span></header><p>Proposals, Stripe invoices and reminders, client portal with cut review and final downloads, calendar sync.</p><div class="track"><i style="left:80%;width:20%"></i></div></div>
 </div>
 </div>
@@ -292,7 +294,8 @@ footer{color:var(--mute);font-size:13px}
 <li>Current contract templates, ideally lawyer-reviewed</li>
 <li>Usage rights and licensing terms for footage</li>
 <li>Business email address to send from</li>
-<li>Stripe account (or OK to create one)</li>
+<li>Stripe account if he wants online payments, or confirm he doesn't</li>
+<li>Where the server lives, and its upload speed if it's at home</li>
 <li>Tools he uses now and client list to import</li>
 </ul>
 </div>
@@ -305,7 +308,7 @@ footer{color:var(--mute);font-size:13px}
 <div class="grid3">
 <div class="glass pad warn"><h3>"Registration" needs a definition</h3><p>Public sign-up on a portfolio invites spam and buys nothing. Recommendation: admin login for him (plus an editor seat if he has staff) and magic-link client portal accounts that he creates when a job books.</p></div>
 <div class="glass pad warn"><h3>Don't home-brew signatures</h3><p>A signature drawn on a canvas isn't enough. ESIGN and UETA want consent, identity and an audit trail. That's why signing goes through DocuSeal or Documenso. Contract wording needs a lawyer, not us.</p></div>
-<div class="glass pad warn"><h3>Never host video ourselves</h3><p>Raw 4K files from our own server will be slow and expensive. Video goes through Mux or Bunny Stream; we keep only the metadata and thumbnails.</p></div>
+<div class="glass pad warn"><h3>Self-hosted video lives or dies on upload speed</h3><p>Every viewer streams from our machine. A 1080p stream is about 5 Mbps, so a home line with 20 Mbps upload chokes at four viewers. Never serve the raw masters: encode to adaptive streams, and put the box where the upload is fat.</p></div>
 </div>
 </div>
 </section>
