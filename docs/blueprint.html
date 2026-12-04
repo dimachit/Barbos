@@ -220,14 +220,16 @@ footer{color:var(--mute);font-size:13px}
 <table class="stack">
 <thead><tr><th>Job</th><th>Pick</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>Server management</td><td>Docker + Coolify</td><td>One dashboard to deploy, restart and update every service below, with free auto-HTTPS</td></tr>
+<tr><td>Hardware</td><td>Mini PC at his place + UPS</td><td>Quiet, low power; Intel Quick Sync speeds up video encoding; UPS rides out short power cuts</td></tr>
+<tr><td>Server management</td><td>Docker + Coolify</td><td>One dashboard to deploy, restart and update every service below</td></tr>
+<tr><td>Public access</td><td>Cloudflare Tunnel</td><td>No open ports on his router, home IP stays hidden, survives ISP IP changes, free HTTPS</td></tr>
 <tr><td>Website + admin app</td><td>Next.js + Payload CMS</td><td>Payload runs inside the site and gives him the editor, logins, roles and media library out of the box</td></tr>
 <tr><td>Database</td><td>PostgreSQL</td><td>Clients, jobs, contracts, invoices, site content, all in one database we own</td></tr>
-<tr><td>Video</td><td>FFmpeg worker → HLS, played with Vidstack</td><td>Upload a master, the server cuts it into 1080p/720p/480p streams and a poster frame automatically</td></tr>
+<tr><td>Video</td><td>FFmpeg at his place → HLS files in Cloudflare R2, played with Vidstack</td><td>Encoding happens at home; finished streams sit in R2 with zero egress fees, so viewers never touch his home upload. Masters stay at home</td></tr>
 <tr><td>E-signature</td><td>DocuSeal, self-hosted</td><td>Open source (AGPL), embedded signing with audit trail, free on our box</td></tr>
 <tr><td>Email</td><td>SMTP from his domain mailbox</td><td>Sending from a home or fresh server IP lands contracts in spam; relay through a real mailbox instead</td></tr>
 <tr><td>Payments</td><td>Stripe <span class="tag">optional</span></td><td>Can't be self-hosted by anyone; no monthly fee, only a cut per payment. Or skip and track paid/unpaid by hand</td></tr>
-<tr><td>Backups + uptime</td><td>Restic + Uptime Kuma</td><td>Nightly encrypted offsite backup of database, signed contracts and videos; alert when the site goes down</td></tr>
+<tr><td>Backups + uptime</td><td>Restic → separate R2 bucket + Uptime Kuma</td><td>Nightly encrypted offsite backup of database and signed contracts; alert when the site goes down</td></tr>
 <tr><td>Animation</td><td>Framer Motion + Lenis</td><td>Smooth scroll and reveal effects without jank</td></tr>
 </tbody>
 </table>
@@ -249,8 +251,10 @@ footer{color:var(--mute);font-size:13px}
 <tbody>
 <tr><td>Domain</td><td class="n">~$1</td></tr>
 <tr><td>All software listed</td><td class="n">$0</td></tr>
-<tr><td>Server: rented VPS, or his own box</td><td class="n">VPS ~$10–40 · own box $0 + power</td></tr>
-<tr><td>Offsite backup storage</td><td class="n">~$1–6</td></tr>
+<tr><td>Server at his place</td><td class="n">$0 + power</td></tr>
+<tr><td>Cloudflare Tunnel</td><td class="n">$0</td></tr>
+<tr><td>Cloudflare R2: video + backups</td><td class="n">~$0–5</td></tr>
+<tr><td>One-time: mini PC + UPS, if he has none</td><td class="n">~$400–700 once</td></tr>
 <tr><td>Domain mailbox for sending</td><td class="n">~$0–3</td></tr>
 <tr><td>Stripe, if used</td><td class="n">per payment fee</td></tr>
 </tbody>
@@ -295,7 +299,8 @@ footer{color:var(--mute);font-size:13px}
 <li>Usage rights and licensing terms for footage</li>
 <li>Business email address to send from</li>
 <li>Stripe account if he wants online payments, or confirm he doesn't</li>
-<li>Where the server lives, and its upload speed if it's at home</li>
+<li>The machine at his place (or OK to buy a mini PC + UPS), and his internet upload speed</li>
+<li>Cloudflare account with the domain on it</li>
 <li>Tools he uses now and client list to import</li>
 </ul>
 </div>
@@ -308,7 +313,7 @@ footer{color:var(--mute);font-size:13px}
 <div class="grid3">
 <div class="glass pad warn"><h3>"Registration" needs a definition</h3><p>Public sign-up on a portfolio invites spam and buys nothing. Recommendation: admin login for him (plus an editor seat if he has staff) and magic-link client portal accounts that he creates when a job books.</p></div>
 <div class="glass pad warn"><h3>Don't home-brew signatures</h3><p>A signature drawn on a canvas isn't enough. ESIGN and UETA want consent, identity and an audit trail. That's why signing goes through DocuSeal or Documenso. Contract wording needs a lawyer, not us.</p></div>
-<div class="glass pad warn"><h3>Self-hosted video lives or dies on upload speed</h3><p>Every viewer streams from our machine. A 1080p stream is about 5 Mbps, so a home line with 20 Mbps upload chokes at four viewers. Never serve the raw masters: encode to adaptive streams, and put the box where the upload is fat.</p></div>
+<div class="glass pad warn"><h3>Video can't ride the Tunnel</h3><p>Cloudflare's terms let them limit free-plan accounts that push video through the CDN, and Tunnel traffic counts. Video served from R2 is allowed. So: site and database through the Tunnel, video streams from R2. That also spares his home upload.</p></div>
 </div>
 </div>
 </section>
