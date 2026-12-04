@@ -51,3 +51,7 @@ node_modules/
 
 # uploaded media (lives on the server volume)
 /uploads
+
+# local preview database
+/local.db
+/local.db-*

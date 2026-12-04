@@ -19,7 +19,27 @@ One self-hosted app: a cinematic public portfolio and a private Command Center
 | Production image, auto DB migrations on boot, Cloudflare Tunnel | Done, not yet run on the real box |
 | FFmpeg → HLS → Cloudflare R2 encoder, backups, email | Next |
 
-## Local development
+## Quick preview on any computer (npm only)
+
+Needs only Node.js 22 or newer (https://nodejs.org, LTS). No database to install:
+the preview keeps everything in one file, `app/local.db`.
+
+```bash
+cd app
+```
+
+```bash
+npm install
+```
+
+```bash
+npm run local
+```
+
+Open http://localhost:3000. The Command Center is at http://localhost:3000/studio;
+the first run prints its login once. To start over, delete `app/local.db`.
+
+## Local development (PostgreSQL, same as the server)
 
 Needs Node 22+, pnpm and PostgreSQL 16.
 
