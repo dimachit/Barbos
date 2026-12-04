@@ -1,0 +1,17 @@
+// Command Center skin: same grade-room ground and tally red as the public site.
+:root[data-theme='dark'] {
+  --theme-bg: #08090d;
+  --theme-elevation-0: #08090d;
+  --theme-elevation-50: #101219;
+  --theme-elevation-100: #151821;
+  --theme-success-500: #1fc8b4;
+  --theme-error-500: #ff4433;
+}
+
+:root[data-theme='dark'] .template-default,
+:root[data-theme='dark'] .template-minimal {
+  background:
+    radial-gradient(40vw 40vw at 0% 0%, rgba(255, 68, 51, 0.12), transparent 70%),
+    radial-gradient(40vw 40vw at 100% 40%, rgba(31, 200, 180, 0.08), transparent 70%),
+    #08090d;
+}
